@@ -1,12 +1,25 @@
-import React from "react";
+import { Routes, Route } from "react-router-dom";
+import Login from "../pages/Login";
+import Dashboard from "../pages/Dashboard";
+import ProtectedRoute from "./ProtectedRoute";
 
+function AppRoutes() {
+  return (
+    <Routes>
+      <Route path="/" element={<Login />} />
 
-function AppRoutes () {
-    return (
-        <>
-            <p> Routing </p>
-        </>
-    )
+      <Route
+        path="/dashboard"
+        element={
+          <ProtectedRoute>
+            <Dashboard />
+          </ProtectedRoute>
+        }
+      />
+
+      <Route path="*" element={<Login />} />
+    </Routes>
+  );
 }
 
 export default AppRoutes;
